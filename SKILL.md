@@ -1,6 +1,6 @@
 ---
 name: video
-description: Watch a video (a file in the workspace, a clip sent in a chat, or a URL). First the video in the message or the watch_video tool (Lanting 0.2.17 and later), when there; then lanting-watch, the /watch skill of claude-video run in Lanting's sandbox. It gives timestamped frames and contact sheets to look at with view_image, captions, and the sound cut into parts for the transcribe tool; it can also cut clips with ffmpeg. Use when a task needs what is said or shown in a video.
+description: Watch a video (a file in the workspace, a clip sent in a chat, or a URL). First the video in the message or the watch_video tool, when there; then lanting-watch, the /watch skill of claude-video run in Lanting's sandbox. It gives timestamped frames and contact sheets to look at with view_image, captions, and the sound cut into parts for the transcribe tool; it can also cut clips with ffmpeg. Use when a task needs what is said or shown in a video.
 triggers: [video, clip, movie, recording, screencast, youtube, mp4, mov, mkv, webm, watch, frames]
 metadata:
   lanting:
@@ -26,7 +26,7 @@ heard.
 
 ## First: let Lanting show it
 
-Lanting 0.2.17 and later can have a model that takes video watch it, sound
+Lanting can have a model that takes video watch it, sound
 included, and that answers far better than frames and a transcript (the
 pack's evaluation: 99% of 58 questions, against 68 to 72% through this
 pipeline, at a fraction of the cost and time). Before taking a video apart:
@@ -169,11 +169,7 @@ Long jobs: a command runs for 300 s unless you give the shell tool a
 (`wait`, `read`). When you have your answer, remove the run's directory
 (`rm -r video/watch-<id>`) unless the user wants its files; never delete the
 source video. Remove it in a step of its own, never in the same batch of
-calls as a `view_image` of a file in it. On Lanting 0.2.16 and earlier (until
-amplimit/lanting#354 is released), an image whose file is gone is no longer
-shown in later requests: its earlier result then reads "not shown: it is
-not there any more". That is the removal, not a view that failed: what you
-saw then still holds.
+calls as a `view_image` of a file in it.
 
 ## Transcribe
 
@@ -229,7 +225,7 @@ time. When a
 question turns on motion, exact timing or on-screen text through a long
 video, and your answer is unsure: use `watch_video` if you have it; if not,
 say so and tell the user that a model that takes video (Gemini) would
-answer it better, through the gateway's `[video]` (Lanting 0.2.17 and later)
+answer it better, through the gateway's `[video]`
 or, with a Gemini key, the next section.
 
 ## Gemini (optional)

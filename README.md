@@ -1,23 +1,23 @@
 # Lanting Pack Video
 
-Lanting was called Havn up to its release 0.3.8, and this repository was `havn-pack-video`. This release works with Lanting 0.4.0 and later; the versions this README names before 0.4.0 are Havn's.
+Lanting was called Havn up to its release 0.3.8, and this repository was `havn-pack-video`. This version works with Lanting 0.4.0 and later; the gateway versions this README names before 0.4.0 are Havn's.
 
-Video capability pack for [lanting](https://github.com/amplimit/lanting) agents — lets an
+Video capability pack for [Lanting](https://github.com/amplimit/lanting) agents — lets an
 agent watch videos: files in its workspace, clips sent in a chat, or URLs.
-It reads what is said (captions, or the sound through lanting's `transcribe`
-tool) and looks at timestamped frames (with lanting's `view_image`), and can
+It reads what is said (captions, or the sound through Lanting's `transcribe`
+tool) and looks at timestamped frames (with Lanting's `view_image`), and can
 cut clips.
 
 Most models take still images only, and what to take from a video (which
-frames, a clip, only the sound) depends on the task. So lanting leaves video to
+frames, a clip, only the sound) depends on the task. So Lanting leaves video to
 the agent ([amplimit/lanting#230](https://github.com/amplimit/lanting/issues/230)).
 This pack gives it the [`/watch` skill](https://github.com/bradautomates/claude-video)
 of claude-video by Bradley Bonanno (MIT), pinned to one commit, run through
-a thin wrapper, `lanting-watch`, that fits it to lanting's sandbox, plus ffmpeg and
+a thin wrapper, `lanting-watch`, that fits it to Lanting's sandbox, plus ffmpeg and
 a skill (`SKILL.md`) that teaches the agent when and how to use it.
 
-This is a **pack**, not a feature: lanting ships zero skills, and capabilities
-that don't fit lanting's infrastructure-only mandate live in their own repos.
+This is a **pack**, not a feature: Lanting ships zero skills, and capabilities
+that don't fit Lanting's infrastructure-only mandate live in their own repos.
 Install with one script and two config steps; uninstall by deleting two
 directories.
 
@@ -61,7 +61,7 @@ directories.
 - **Not** a lanting-core change. The gateway still hands a video sent in a chat
   to the agent as a file.
 - **Not** a transcriber of its own: without `[transcription]` in the
-  gateway's config (Lanting 0.2.16 and later) the agent gets captions and
+  gateway's config the agent gets captions and
   frames only.
 
 ## Prereqs
@@ -73,10 +73,10 @@ directories.
 - `curl`, `tar`, `xz`, `gzip`, `sha256sum` and `getconf` on the host
   (Debian/Ubuntu: `curl tar xz-utils gzip coreutils libc-bin`).
 - About 750 MB free under `/opt/lanting` during the install, 300 MB after it.
-- A lanting agent whose policy allows `can_use_shell: true` (default). To look
+- A Lanting agent whose policy allows `can_use_shell: true` (default). To look
   at frames, a model with vision; to read speech that has no captions,
-  Lanting 0.2.16 or later with `[transcription]` set and `can_transcribe`
-  allowed (see the lanting README's "Voice messages"). For URLs, network
+  Lanting with `[transcription]` set and `can_transcribe`
+  allowed (see the Lanting README's "Voice messages"). For URLs, network
   access (see below).
 
 ## Install
@@ -108,9 +108,9 @@ until a pack release pins the new hash.
 
 Agents see the host's `/usr` read-only, so the `lanting-watch` link in
 `/usr/local/bin` is on their PATH, but `/opt/lanting` is not bound into their namespace unless
-the gateway config says so. Add this to your lanting gateway config
+the gateway config says so. Add this to your Lanting gateway config
 (`$LANTING_CONFIG`, else `~/.config/lanting/config.toml` of the user the gateway
-runs as: `/root/.config/lanting/config.toml` under lanting's systemd unit) and
+runs as: `/root/.config/lanting/config.toml` under Lanting's systemd unit) and
 restart the gateway:
 
 ```toml
@@ -143,7 +143,7 @@ the policy's `shell.max_timeout_seconds` (1800).
 
 Agent workspaces are under the gateway's `workspace_root`, by default
 `~/.local/share/lanting/agents` of the user the gateway runs as
-(`/root/.local/share/lanting/agents` under lanting's systemd unit). Only root
+(`/root/.local/share/lanting/agents` under Lanting's systemd unit). Only root
 can enter an agent's directory, and the workspace belongs to the
 agent's own uid, so copy as root and hand the skill to that owner:
 
@@ -218,7 +218,7 @@ switched to it in one rename. An agent binds the directory a link points to
 when it starts, so one that keeps running goes on with the version it
 started with: `setup.sh` keeps the version it switched away from and
 removes older ones, so an agent still running from two upgrades back loses
-its files. `lanting update` (from Lanting 0.2.17) lists the pack (as
+its files. `lanting update` lists the pack (as
 `lanting-pack-video`, by its `/opt/lanting/ffmpeg`) but does not update it. Sites
 change and break older yt-dlp releases; a pack release pins a newer one.
 
@@ -250,12 +250,12 @@ NOTICE              third-party notices
 LICENSE             Apache-2.0
 ```
 
-## How this works under lanting
+## How this works under Lanting
 
 lanting-core ships **no** video-aware code. The pack uses one generic primitive,
 the shell environment, and two core tools:
 
-| lanting piece | What this pack uses it for |
+| Lanting piece | What this pack uses it for |
 |------------|----------------------------|
 | `[[extra_mounts]]` | Bind-mounts `/opt/lanting/ffmpeg` and `/opt/lanting/watch` into the agent namespace, so the `/usr/local/bin` links the agent sees resolve. |
 | `view_image` | Shows the agent the frames and contact sheets (JPEG). |

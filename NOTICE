@@ -1,4 +1,4 @@
-havn-pack-video
+lanting-pack-video
 Copyright 2026 Amplimit
 
 Licensed under the Apache License, Version 2.0 (see LICENSE).
@@ -7,8 +7,8 @@ This pack installs, or ships, the following third-party software.
 
 ------------------------------------------------------------------------
 /watch skill (claude-video), installed by setup.sh at commit
-03ceb42f7fa2c4439aca01752118044baabffb8f under /opt/havn/watch/upstream,
-unchanged; havn_watch.py runs it.
+03ceb42f7fa2c4439aca01752118044baabffb8f under /opt/lanting/watch/upstream,
+unchanged; lanting_watch.py runs it.
 https://github.com/bradautomates/claude-video
 
 MIT License
@@ -35,14 +35,14 @@ SOFTWARE.
 
 ------------------------------------------------------------------------
 yt-dlp 2026.10.26 (The Unlicense) and yt-dlp-ejs 0.8.0 (Unlicense AND MIT
-AND ISC), installed by setup.sh from PyPI into /opt/havn/watch/venv; each
+AND ISC), installed by setup.sh from PyPI into /opt/lanting/watch/venv; each
 wheel carries its licence files.
 https://github.com/yt-dlp/yt-dlp
 https://github.com/yt-dlp/ejs
 
 ------------------------------------------------------------------------
 DejaVu Sans Mono Bold, DejaVu fonts 2.37, shipped in fonts/ and installed
-under /opt/havn/ffmpeg/fonts. Fonts are (c) Bitstream (Bitstream Vera
+under /opt/lanting/ffmpeg/fonts. Fonts are (c) Bitstream (Bitstream Vera
 license); glyphs imported from Arev fonts are (c) Tavmjong Bah; DejaVu
 changes are in the public domain. The full licence is in
 fonts/LICENSE-DejaVu.txt.
@@ -51,8 +51,8 @@ https://github.com/dejavu-fonts/dejavu-fonts
 ------------------------------------------------------------------------
 FFmpeg 9.0.2 (n9.0.2-39-g7adfbe40dc), the LGPL build of FFmpeg-Builds
 release autobuild-2026-10-31-12-59, downloaded by setup.sh into
-/opt/havn/ffmpeg; not shipped in this repository. GNU Lesser General Public
+/opt/lanting/ffmpeg; not shipped in this repository. GNU Lesser General Public
 License, version 3 or later; its text is installed as
-/opt/havn/ffmpeg/LICENSE.txt, and the GPL v3 text it refers to (licenses/GPL-3.0.txt
-here) as /opt/havn/ffmpeg/COPYING.GPLv3. Source: https://git.ffmpeg.org/ffmpeg.git and
+/opt/lanting/ffmpeg/LICENSE.txt, and the GPL v3 text it refers to (licenses/GPL-3.0.txt
+here) as /opt/lanting/ffmpeg/COPYING.GPLv3. Source: https://git.ffmpeg.org/ffmpeg.git and
 https://github.com/FFmpeg-Builds/FFmpeg-Builds.

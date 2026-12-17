@@ -1,19 +1,19 @@
 #!/usr/bin/env bash
 #
-# havn-pack-video — host installer
+# lanting-pack-video — host installer
 #
-# Installs, once on the host, for all havn agents on it:
-#   /opt/havn/ffmpeg  ffmpeg + ffprobe (a pinned LGPL build of FFmpeg-Builds,
+# Installs, once on the host, for all lanting agents on it:
+#   /opt/lanting/ffmpeg  ffmpeg + ffprobe (a pinned LGPL build of FFmpeg-Builds,
 #                     its libraries linked in statically; needs only glibc
 #                     >= 2.28), its licence texts, and a font for frame labels
-#   /opt/havn/watch   the /watch skill of bradautomates/claude-video (MIT),
+#   /opt/lanting/watch   the /watch skill of bradautomates/claude-video (MIT),
 #                     pinned to one commit, in a Python venv with a pinned
-#                     yt-dlp, and the havn-watch wrapper that runs it in an
+#                     yt-dlp, and the lanting-watch wrapper that runs it in an
 #                     agent's sandbox
 # Every download is over HTTPS and checked against its SHA-256 before it is
 # used. Each version goes into a directory of its own (ffmpeg-<version>,
 # watch-<version>), made complete next to the install and renamed into
-# place; /opt/havn/ffmpeg and /opt/havn/watch are links switched to it in one
+# place; /opt/lanting/ffmpeg and /opt/lanting/watch are links switched to it in one
 # rename. The version they pointed at before is kept, for agents still
 # running on it; older ones are removed. Idempotent: re-running keeps what
 # matches and installs the rest.
@@ -22,7 +22,7 @@
 
 set -euo pipefail
 
-PREFIX="${HAVN_PACK_PREFIX:-/opt/havn}"
+PREFIX="${LANTING_PACK_PREFIX:-/opt/lanting}"
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # The pinned ffmpeg build: a month-end release of FFmpeg-Builds (kept for two
@@ -265,7 +265,7 @@ install_ffmpeg() {
 
 install_watch() {
     local build version dir
-    build="claude-video $WATCH_COMMIT $WATCH_SHA256 yt-dlp $YTDLP_VERSION $YTDLP_SHA256 yt-dlp-ejs $EJS_VERSION $EJS_SHA256 wrapper $(file_sha "$HERE/havn_watch.py")"
+    build="claude-video $WATCH_COMMIT $WATCH_SHA256 yt-dlp $YTDLP_VERSION $YTDLP_SHA256 yt-dlp-ejs $EJS_VERSION $EJS_SHA256 wrapper $(file_sha "$HERE/lanting_watch.py")"
     version="watch-${WATCH_COMMIT:0:12}-$(key_of "$build")"
 
     for dir in "$(current_of watch)" "$version"; do
@@ -295,21 +295,21 @@ install_watch() {
     python3 -m venv "$WORK/watch/venv"
     "$WORK/watch/venv/bin/python" -m pip install --quiet --disable-pip-version-check --no-cache-dir \
         --no-deps --only-binary :all: --require-hashes -r "$WORK/requirements.txt"
-    install -m 644 "$HERE/havn_watch.py" "$WORK/watch/havn_watch.py"
+    install -m 644 "$HERE/lanting_watch.py" "$WORK/watch/lanting_watch.py"
     install -d -m 755 "$WORK/watch/bin"
     # yt-dlp, through the wrapper: it reads no configuration file of the host
     # or the agent, and downloads 2 fragments at a time (upstream asks for 8).
     cat > "$WORK/watch/bin/yt-dlp" <<'SH'
 #!/bin/sh
 here="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
-exec "$here/../venv/bin/python" -I "$here/../havn_watch.py" --yt-dlp "$@"
+exec "$here/../venv/bin/python" -I "$here/../lanting_watch.py" --yt-dlp "$@"
 SH
-    cat > "$WORK/watch/bin/havn-watch" <<'SH'
+    cat > "$WORK/watch/bin/lanting-watch" <<'SH'
 #!/bin/sh
 here="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
-exec "$here/../venv/bin/python" -I "$here/../havn_watch.py" "$@"
+exec "$here/../venv/bin/python" -I "$here/../lanting_watch.py" "$@"
 SH
-    chmod 755 "$WORK/watch/bin/yt-dlp" "$WORK/watch/bin/havn-watch"
+    chmod 755 "$WORK/watch/bin/yt-dlp" "$WORK/watch/bin/lanting-watch"
     if ! "$WORK/watch/bin/yt-dlp" --version >/dev/null 2>&1; then
         err "yt-dlp does not run from the new venv. Nothing was installed."
         exit 7
@@ -324,13 +324,13 @@ SH
     switch watch "$version"
 }
 
-# Expose havn-watch on the system PATH: agents see the host's /usr
+# Expose lanting-watch on the system PATH: agents see the host's /usr
 # read-only, and the link resolves once $PREFIX/watch is bound into their
 # namespace too. A file of that name that is not this pack's link is left
 # alone. ffmpeg and ffprobe are not linked: the wrapper finds them in
 # $PREFIX/ffmpeg/bin, and an ffmpeg the host has stays the one on PATH.
 link_wrapper() {
-    local dest="/usr/local/bin/havn-watch" target="$PREFIX/watch/bin/havn-watch" current
+    local dest="/usr/local/bin/lanting-watch" target="$PREFIX/watch/bin/lanting-watch" current
     if [ -L "$dest" ]; then
         current="$(readlink "$dest")"
         case "$current" in
@@ -341,8 +341,8 @@ link_wrapper() {
         err "$dest exists and is not a link — left alone; agents run $target by its full path"
         return
     fi
-    ln -sfn "$target" "$PREFIX/.havn-watch.link"
-    mv -T "$PREFIX/.havn-watch.link" "$dest"
+    ln -sfn "$target" "$PREFIX/.lanting-watch.link"
+    mv -T "$PREFIX/.lanting-watch.link" "$dest"
     log "symlinked $target → $dest"
 }
 
@@ -353,12 +353,12 @@ verify() {
     log "  licence: $PREFIX/ffmpeg/LICENSE.txt (LGPL v3 or later) and COPYING.GPLv3"
     log "  yt-dlp:  $("$PREFIX/watch/bin/yt-dlp" --version)"
     log "  /watch:  $(cat "$PREFIX/watch/upstream/COMMIT") (MIT, $PREFIX/watch/upstream/LICENSE)"
-    log "  havn-watch: $("$PREFIX/watch/bin/havn-watch" --help 2>&1 | head -1)"
+    log "  lanting-watch: $("$PREFIX/watch/bin/lanting-watch" --help 2>&1 | head -1)"
 
     cat <<NEXT
 
 Done. To enable video for an agent, make the install visible to agents in
-the gateway's config (\$HAVN_CONFIG, else ~/.config/havn/config.toml of the
+the gateway's config (\$LANTING_CONFIG, else ~/.config/lanting/config.toml of the
 user the gateway runs as) and restart the gateway:
 
   [[extra_mounts]]
@@ -372,11 +372,11 @@ user the gateway runs as) and restart the gateway:
 Raise the agent's resource_limits.pids_max to 128 (see the README), then
 copy the skill into the agent's workspace, as root:
 
-  WS=/root/.local/share/havn/agents/<agent-id>/workspace
+  WS=/root/.local/share/lanting/agents/<agent-id>/workspace
   mkdir -p "\$WS/skills/video"
   cp $HERE/SKILL.md "\$WS/skills/video/SKILL.md"
   chown -R --reference="\$WS" "\$WS/skills/video"
-  havn agent stop <agent-id> && havn agent start <agent-id>
+  lanting agent stop <agent-id> && lanting agent start <agent-id>
 
 Then in a webchat, send the agent a video and ask what is said or shown in
 it. The agent's LLM picks up the SKILL.md from its workspace and knows what
@@ -395,8 +395,8 @@ main() {
     require_python
     mkdir -p "$PREFIX"
     # What an interrupted earlier run left.
-    rm -rf "$PREFIX"/.ffmpeg.?????? "$PREFIX"/.watch.?????? "$PREFIX"/.ffmpeg.link "$PREFIX"/.watch.link "$PREFIX"/.havn-watch.link "$PREFIX"/.ffmpeg.previous.new "$PREFIX"/.watch.previous.new
-    log "havn-pack-video setup → $PREFIX"
+    rm -rf "$PREFIX"/.ffmpeg.?????? "$PREFIX"/.watch.?????? "$PREFIX"/.ffmpeg.link "$PREFIX"/.watch.link "$PREFIX"/.lanting-watch.link "$PREFIX"/.ffmpeg.previous.new "$PREFIX"/.watch.previous.new
+    log "lanting-pack-video setup → $PREFIX"
     install_ffmpeg
     install_watch
     link_wrapper

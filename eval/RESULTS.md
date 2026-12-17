@@ -6,10 +6,10 @@ Issue #2. Eight videos, 58 questions, three ways of answering them, run on
 | Arm | How | Model |
 |---|---|---|
 | A | The whole video in one request through OpenRouter (`video_url`) | `google/gemini-3.8-flash` |
-| B | A Havn agent with this pack (havn-watch, `view_image`, `transcribe`) | `deepseek/deepseek-v4.1-flash-1017` (images, no video) |
+| B | A Lanting agent with this pack (lanting-watch, `view_image`, `transcribe`) | `deepseek/deepseek-v4.1-flash-1017` (images, no video) |
 | C | The same as B | `google/gemini-3.8-flash`, so C against A is the pipeline's effect alone |
 
-B and C ran on a Havn 0.2.16 build with `[transcription]` on
+B and C ran on a Lanting 0.2.16 build with `[transcription]` on
 `google/gemini-3.8-flash`, `pids_max` 128 and `can_transcribe` on, each
 video a new chat with the same prompt as A's.
 
@@ -54,12 +54,12 @@ arms' web search should be off in a rerun.
   `add_tax(cart, rate)` and `calculate_total(cart, tax_rate=0.05)` for
   `total_price(items, tax)`; g3: a slide title that does not exist) instead
   of saying they could not read it.
-- **Frames that disappeared from the chat.** Havn showed a `view_image`
+- **Frames that disappeared from the chat.** Lanting showed a `view_image`
   image by reading its file again for every request, so once the agent
   removed its frame directory (as the skill said), every earlier view read
   "not shown: it is not there any more". B took this for failed views,
   threw away what it had seen and started again: on g3 it reached the
-  100-tool-round limit with no answer. Fixed for Havn 0.2.17 (amplimit/Havn#356).
+  100-tool-round limit with no answer. Fixed for Lanting 0.2.17 (amplimit/lanting#356).
 - **A provider that drops images.** In a separate probe of all 57 of
   OpenRouter's endpoints for the deepseek model, one (OpenInference) took
   the request and left the image out without an error (480 prompt tokens
@@ -74,8 +74,8 @@ arms' web search should be off in a rerun.
 The skill now says to read text only from one large frame and say when it
 cannot, to measure counts and times, to stop well before the tool-round
 limit, to remove its files in a step of its own, and when to tell the user
-a model that watches video would do better. amplimit/Havn#355 proposes
-arm A's way inside Havn.
+a model that watches video would do better. amplimit/lanting#355 proposes
+arm A's way inside Lanting.
 
 ## The videos
 
@@ -125,9 +125,9 @@ the scores in `graded/`.
 ## Running it
 
 - `make_videos.py DIR` makes the videos into `DIR`. It needs the pack's
-  ffmpeg in `/opt/havn/ffmpeg` and `espeak-ng`.
+  ffmpeg in `/opt/lanting/ffmpeg` and `espeak-ng`.
 - `native.py DIR results` runs arm A.
-- `agent.py results B|C <agent-id>` runs an arm through a Havn gateway on
+- `agent.py results B|C <agent-id>` runs an arm through a Lanting gateway on
   `127.0.0.1:8080`. The agent has this pack and skill, and the videos in its
   workspace's `videos/`.
 - `grade.py results` scores the runs and prints the table.

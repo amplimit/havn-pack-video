@@ -5,8 +5,8 @@ import urllib.request
 import wave
 from pathlib import Path
 
-FFMPEG: str = "/opt/havn/ffmpeg/bin/ffmpeg"
-FONT: str = "/opt/havn/ffmpeg/fonts/DejaVuSansMono-Bold.ttf"
+FFMPEG: str = "/opt/lanting/ffmpeg/bin/ffmpeg"
+FONT: str = "/opt/lanting/ffmpeg/fonts/DejaVuSansMono-Bold.ttf"
 RATE: int = 22050
 W: int = 854
 H: int = 480
@@ -161,7 +161,7 @@ def real(out_dir: Path, work: Path) -> None:
     for name, url, length in REAL:
         source: Path = work / url.rsplit("/", 1)[1]
         if not source.exists():
-            request = urllib.request.Request(url, headers={"User-Agent": "havn-pack-video-eval"})
+            request = urllib.request.Request(url, headers={"User-Agent": "lanting-pack-video-eval"})
             with urllib.request.urlopen(request, timeout=600) as response:
                 source.write_bytes(response.read())
         if name == "r3":

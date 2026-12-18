@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-# havn-watch: runs the pinned /watch skill (bradautomates/claude-video, MIT) in
-# a Havn agent's sandbox. Upstream files are used as they are; this wrapper
+# lanting-watch: runs the pinned /watch skill (bradautomates/claude-video, MIT) in
+# a Lanting agent's sandbox. Upstream files are used as they are; this wrapper
 # only sets the environment and replaces two functions at run time:
 # - no API key is read for speech: where a video has no captions, its sound
 #   is cut into parts for the agent's own `transcribe` tool, which the gateway
@@ -10,7 +10,7 @@
 # It also reads no ~/.config/watch/.env, takes no abbreviated options, runs
 # yt-dlp and ffmpeg from the pack (one CPU for ffmpeg), writes into the
 # workspace, prints paths relative to it, and tiles the frames into labelled
-# contact sheets. Run as `havn_watch.py --yt-dlp ...` (the pack's yt-dlp
+# contact sheets. Run as `lanting_watch.py --yt-dlp ...` (the pack's yt-dlp
 # launcher), it runs yt-dlp with no configuration files and 2 fragments at a
 # time.
 from __future__ import annotations
@@ -64,7 +64,7 @@ class StrictParser(argparse.ArgumentParser):
 
 
 def fail(message: str) -> NoReturn:
-    print(f"havn-watch: {message}", file=sys.stderr)
+    print(f"lanting-watch: {message}", file=sys.stderr)
     raise SystemExit(2)
 
 
@@ -189,7 +189,7 @@ def gemini_key() -> str | None:
 
 
 def no_cloud_key(preferred: str | None = None) -> tuple[str, None]:
-    return "havn", None
+    return "lanting", None
 
 
 def clock(seconds: float) -> str:
@@ -232,14 +232,14 @@ def build_sheets(frames: list[tuple[str, str]], work: Path) -> list[tuple[Path, 
             result = ffmpeg(["-f", "lavfi", "-i", f"color=c=white:s={cw}x{ch}", "-frames:v", "1",
                              "-q:v", "4", str(cell)])
         if result.returncode != 0:
-            print(f"[havn-watch] contact sheets skipped: {result.stderr.strip()[-300:]}", file=sys.stderr)
+            print(f"[lanting-watch] contact sheets skipped: {result.stderr.strip()[-300:]}", file=sys.stderr)
             return []
     result = ffmpeg(["-framerate", "1", "-i", str(cells / "c-%03d.jpg"), "-vf",
                      f"tile={SHEET_COLUMNS}x{SHEET_ROWS}:padding=4:color=white", "-q:v", "4",
                      str(work / "sheet-%02d.jpg")])
     shutil.rmtree(cells, ignore_errors=True)
     if result.returncode != 0:
-        print(f"[havn-watch] contact sheets skipped: {result.stderr.strip()[-300:]}", file=sys.stderr)
+        print(f"[lanting-watch] contact sheets skipped: {result.stderr.strip()[-300:]}", file=sys.stderr)
         return []
     sheets: list[tuple[Path, list[str]]] = []
     for s in range(count // per_sheet):
@@ -356,7 +356,7 @@ def main() -> int:
     if sys.argv[1:2] == ["--yt-dlp"]:
         run_ytdlp(sys.argv[2:])
     if not (SCRIPTS / "watch.py").is_file():
-        fail(f"the /watch scripts are not at {SCRIPTS}: run havn-pack-video's setup.sh")
+        fail(f"the /watch scripts are not at {SCRIPTS}: run lanting-pack-video's setup.sh")
     limit_cpus()
     prepare_environment()
     args: list[str] = checked_arguments(sys.argv[1:])
@@ -380,9 +380,9 @@ def main() -> int:
         except SystemExit as exc:
             code = exc.code if isinstance(exc.code, int) else 1
             if not isinstance(exc.code, int) and exc.code is not None:
-                print(f"havn-watch: {exc.code}", file=sys.stderr)
+                print(f"lanting-watch: {exc.code}", file=sys.stderr)
         except (watch.ConfigError, OSError) as exc:
-            print(f"havn-watch: {exc}", file=sys.stderr)
+            print(f"lanting-watch: {exc}", file=sys.stderr)
             code = 1
     progress.flush()
     sys.stdout.write(rewrite(captured.getvalue(), Path.cwd().resolve()))

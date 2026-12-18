@@ -125,9 +125,9 @@ the scores in `graded/`.
 ## Running it
 
 - `make_videos.py DIR` makes the videos into `DIR`. It needs the pack's
-  ffmpeg in `/opt/havn/ffmpeg` and `espeak-ng`.
+  ffmpeg in `/opt/lanting/ffmpeg` and `espeak-ng`.
 - `native.py DIR results` runs arm A.
-- `agent.py results B|C <agent-id>` runs an arm through a Havn gateway on
+- `agent.py results B|C <agent-id>` runs an arm through a Lanting gateway on
   `127.0.0.1:8080`. The agent has this pack and skill, and the videos in its
   workspace's `videos/`.
 - `grade.py results` scores the runs and prints the table.
